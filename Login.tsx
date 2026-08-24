@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react";
+import { getFriendlyUploadError } from "./utils/uploadErrors";
 
 export const IncorrectUpload = () => {
   const [file, setFile] = useState<File | null>(null);
@@ -42,9 +43,9 @@ export const IncorrectUpload = () => {
         inputRef.current.value = "";
       }
     } catch (err) {
-      const message = err instanceof Error ? err.message : "Upload failed.";
-      setError(message);
-      console.error("Error:", err);
+      const friendlyMessage = getFriendlyUploadError(err);
+      setError(friendlyMessage);
+      console.error("Upload error:", err);
     } finally {
       setIsUploading(false);
     }

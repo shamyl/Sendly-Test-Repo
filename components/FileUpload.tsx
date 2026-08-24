@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useRef, useEffect } from 'react';
+import { getFriendlyUploadError } from '../utils/uploadErrors';
 
 export interface FileUploadProps {
   accept?: string;
@@ -103,7 +104,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
       setMessage('Upload successful!');
       onUploadSuccess?.();
     } catch (err) {
-      const uploadError = err instanceof Error ? err.message : 'Upload failed.';
+      const uploadError = getFriendlyUploadError(err);
       setError(uploadError);
       onUploadError?.(uploadError);
       console.error('Upload error:', err);
